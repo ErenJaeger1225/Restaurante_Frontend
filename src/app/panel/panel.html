@@ -1,63 +1,86 @@
+<!-- QUE REPRESENTA ESTE ARCHIVO: Es la pagina web (plantilla HTML) del componente Panel (/panel). -->
+<!-- Para que sirve: Muestra la cabecera del empleado conectado y las tarjetas de pedidos activos con botones para actualizar o avanzar cada pedido. -->
 
+<!-- <section class="panel">: Contenedor principal de toda la vista del panel -->
 <section class="panel">
 
+  <!-- <header class="panel-header">: Cabecera con titulo, datos del usuario conectado y boton de cerrar sesion -->
   <header class="panel-header">
 
+    <!-- <div>: Agrupa el titulo y la linea de informacion del usuario a la izquierda -->
     <div>
+      <!-- <h1>: Titulo principal de la pagina -->
       <h1>Panel de pedidos</h1>
 
+      <!-- Muestra el nombre y rol del usuario actual usando ?. para evitar errores si aun no cargara -->
       <p>
         Usuario: {{ auth.usuario()?.nombre }}
         — Rol: {{ auth.usuario()?.rol }}
       </p>
     </div>
 
+    <!-- Boton Cerrar sesion: al hacer clic llama a salir() en panel.ts -->
     <button type="button" (click)="salir()">
       Cerrar sesión
     </button>
 
   </header>
 
+  <!-- Boton Actualizar pedidos: vuelve a pedir la lista de pedidos activos llamando a cargar() -->
   <button type="button" (click)="cargar()">
     Actualizar pedidos
   </button>
 
+  <!-- @if (cargando()): Muestra aviso temporal mientras el servidor responde -->
   @if (cargando()) {
     <p>Cargando pedidos...</p>
   }
 
+  <!-- @if (mensaje()): Si hubo algun error, muestra el mensaje debajo -->
   @if (mensaje()) {
     <p class="mensaje">{{ mensaje() }}</p>
   }
 
+  <!-- <section class="pedidos">: Cuadricula donde se acomodan todas las tarjetas de pedidos -->
   <section class="pedidos">
 
+    <!-- @for (pedido of pedidos(); track pedido.id): Recorre cada pedido activo usando pedido.id como llave unica -->
     @for (pedido of pedidos(); track pedido.id) {
 
+      <!-- <article class="pedido">: Tarjeta individual de un pedido -->
       <article class="pedido">
 
+        <!-- Numero identificador del pedido -->
         <h2>Pedido #{{ pedido.id }}</h2>
 
+        <!-- Numero de mesa del pedido -->
         <p>Mesa: {{ pedido.mesaId }}</p>
 
+        <!-- Fecha formateada de forma corta ('short') usando el pipe "| date:'short'" -->
         <p>
           Fecha:
           {{ pedido.fecha | date:'short' }}
         </p>
 
+        <!-- Estado actual del pedido (Pendiente, Confirmado, EnPreparacion, Listo) -->
         <p class="estado">
           Estado: {{ pedido.estado }}
         </p>
 
+        <!-- Subtitulo para la lista de platos dentro del pedido -->
         <h3>Detalles</h3>
 
+        <!-- @for (detalle of pedido.detalles; track $index): Recorre cada plato del pedido; $index usa la posicion del arreglo como identificador -->
         @for (detalle of pedido.detalles; track $index) {
+          <!-- Imprime el nombre del plato y la cantidad pedida -->
           <p>
             {{ detalle.plato }} × {{ detalle.cantidad }}
           </p>
         }
 
+        <!-- @if (accion(pedido.estado); as texto): Llama a accion() en panel.ts; si devuelve un texto no vacio, lo guarda en "texto" y dibuja el boton -->
         @if (accion(pedido.estado); as texto) {
+          <!-- Boton dinamico (Confirmar pedido, Empezar preparacion, Marcar listo o Entregar pedido) que llama a avanzar(pedido) -->
           <button
             type="button"
             (click)="avanzar(pedido)"
@@ -68,8 +91,10 @@
 
       </article>
 
+    <!-- @empty: Se ejecuta cuando pedidos() esta vacio -->
     } @empty {
 
+      <!-- Solo muestra "No hay pedidos activos." si NO esta cargando (!cargando()) -->
       @if (!cargando()) {
         <p>No hay pedidos activos.</p>
       }

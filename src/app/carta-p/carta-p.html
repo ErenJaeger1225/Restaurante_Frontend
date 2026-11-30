@@ -1,21 +1,34 @@
+<!-- QUE REPRESENTA ESTE ARCHIVO: Es la pagina web (plantilla HTML) del componente CartaP (/carta). -->
+<!-- Para que sirve: Dibuja en pantalla la lista de platos obtenidos por el controlador carta-p.ts. -->
+
+<!-- <h1>: Titulo principal visible arriba de la carta -->
 <h1>Menú del restaurante</h1>
 
+<!-- <section class="menu">: Seccion contenedora que agrupa todas las tarjetas de platos -->
 <section class="menu">
 
+  <!-- @for (p of platos(); track p.id): Bucle moderno de Angular que recorre cada plato de la senal platos(). -->
+  <!-- "p" es la variable temporal para cada plato; "track p.id" ayuda a Angular a identificar cada tarjeta sin redibujar toda la lista. -->
   @for (p of platos(); track p.id) {
 
+    <!-- <article class="plato">: Tarjeta individual para mostrar un plato -->
     <article class="plato">
 
+      <!-- <h2>{{ p.nombre }}</h2>: Interpolacion {{ }} que imprime el nombre del plato en un subtitulo -->
       <h2>{{ p.nombre }}</h2>
 
+      <!-- <p>{{ p.descripcion }}</p>: Imprime la descripcion del plato -->
       <p>{{ p.descripcion }}</p>
 
+      <!-- <b>{{ p.precio | currency }}</b>: Imprime el precio en negrita usando el pipe "| currency" para darle formato de moneda -->
       <b>{{ p.precio | currency }}</b>
 
     </article>
 
+  <!-- @empty: Bloque alternativo que se muestra automaticamente cuando platos() esta vacio (por ejemplo, mientras carga del servidor) -->
   } @empty {
 
+    <!-- Mensaje temporal mientras llegan los platos desde el backend -->
     <p>Cargando el menú…</p>
 
   }

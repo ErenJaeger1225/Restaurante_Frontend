@@ -1,49 +1,84 @@
+/* QUE REPRESENTA ESTE ARCHIVO: Es la hoja de estilos CSS exclusiva del componente Panel (panel.html). */
+/* Para que sirve: Organiza el tamano maximo del panel, alinea la cabecera con Flexbox y distribuye las tarjetas de pedidos en una cuadricula responsiva (CSS Grid). */
 
+/* Contenedor principal .panel */
 .panel {
+  /* Ancho maximo para que no se estire demasiado en monitores grandes */
   max-width: 1100px;
+  /* 30px arriba/abajo y centrado automatico a izquierda y derecha */
   margin: 30px auto;
+  /* Relleno interno de 20px */
   padding: 20px;
 }
 
+/* Cabecera del panel (.panel-header) */
 .panel-header {
+  /* Flexbox: coloca los hijos en fila horizontal */
   display: flex;
+  /* Separa el titulo a la izquierda y el boton de salir a la derecha */
   justify-content: space-between;
+  /* Centra verticalmente los elementos */
   align-items: center;
+  /* Espacio minimo de 15px entre elementos */
   gap: 15px;
+  /* Permite que bajen a otra linea en pantallas pequenas (celulares) */
   flex-wrap: wrap;
+  /* Separacion inferior respecto al contenido */
   margin-bottom: 20px;
 }
 
+/* Contenedor de tarjetas (.pedidos) */
 .pedidos {
+  /* CSS Grid: diseno en cuadricula */
   display: grid;
+  /* Crea columnas automaticas que caben en el ancho disponible, con minimo 260px cada tarjeta */
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  /* Separacion de 20px entre tarjetas */
   gap: 20px;
+  /* Espacio superior respecto al boton Actualizar */
   margin-top: 25px;
 }
 
+/* Tarjeta individual (.pedido) */
 .pedido {
+  /* Espacio interno */
   padding: 20px;
+  /* Borde delgado gris claro */
   border: 1px solid #ddd;
+  /* Esquinas redondeadas */
   border-radius: 12px;
+  /* Fondo blanco */
   background: #fff;
 }
 
+/* Texto del estado del pedido (.estado) */
 .estado {
+  /* Resalta el estado en negrita */
   font-weight: bold;
 }
 
+/* Mensajes de error (.mensaje) */
 .mensaje {
+  /* Color rojo oscuro de alerta */
   color: #b00020;
 }
 
+/* Estilo general para todos los botones dentro del panel */
 button {
+  /* Relleno interno vertical 10px, horizontal 16px */
   padding: 10px 16px;
+  /* Sin borde predeterminado */
   border: none;
+  /* Bordes redondeados */
   border-radius: 8px;
+  /* Cursor de mano al pasar el mouse */
   cursor: pointer;
 }
 
+/* Estilo cuando un boton esta deshabilitado (button:disabled) */
 button:disabled {
+  /* Reduce opacidad al 60% para verse apagado */
   opacity: 0.6;
+  /* Muestra cursor de "prohibido" */
   cursor: not-allowed;
 }

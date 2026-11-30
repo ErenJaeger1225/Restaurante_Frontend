@@ -1,10 +1,16 @@
+<!-- QUE REPRESENTA ESTE ARCHIVO: Es la pagina web (plantilla HTML) del componente PlatosAdmin (/admin/platos). -->
+<!-- Para que sirve: Muestra el formulario para crear/editar platos y el listado de platos registrados con botones de Editar y Retirar. -->
 
+<!-- <section class="admin-platos">: Contenedor principal de la vista administrativa -->
 <section class="admin-platos">
 
+  <!-- <h1>: Titulo principal de la pagina -->
   <h1>Administrar platos</h1>
 
+  <!-- <form (ngSubmit)="guardar()">: Formulario enlazado al metodo guardar() de platos-admin.ts -->
   <form (ngSubmit)="guardar()">
 
+    <!-- Subtitulo dinamico: si "id" tiene valor dice "Actualizar plato", si es null dice "Nuevo plato" -->
     <h2>
       @if (id) {
         Actualizar plato
@@ -13,6 +19,7 @@
       }
     </h2>
 
+    <!-- Etiqueta y caja de texto para el nombre del plato; [(ngModel)]="nombre" sincroniza el valor con la variable nombre -->
     <label for="nombre">Nombre</label>
     <input
       id="nombre"
@@ -21,6 +28,7 @@
       required
     />
 
+    <!-- Etiqueta y area de texto multilinea (<textarea>) para la descripcion del plato -->
     <label for="descripcion">Descripción</label>
     <textarea
       id="descripcion"
@@ -28,6 +36,11 @@
       [(ngModel)]="descripcion"
     ></textarea>
 
+    <!-- Etiqueta y campo numerico para el precio:
+         type="number": solo acepta numeros.
+         min="0.01": valor minimo permitido.
+         step="0.01": permite centavos de 0.01 en 0.01.
+         [(ngModel)]="precio": enlaza con la propiedad precio de platos-admin.ts. -->
     <label for="precio">Precio</label>
     <input
       id="precio"
@@ -39,6 +52,7 @@
       required
     />
 
+    <!-- Etiqueta y campo numerico para el ID de categoria (min="1" exige un ID positivo) -->
     <label for="categoria">ID de categoría</label>
     <input
       id="categoria"
@@ -49,32 +63,40 @@
       required
     />
 
+    <!-- Boton submit que envia el formulario y ejecuta guardar() -->
     <button type="submit">
       Guardar
     </button>
 
+    <!-- Boton Cancelar (type="button" para NO enviar el formulario); al hacer clic llama a limpiar() -->
     <button type="button" (click)="limpiar()">
       Cancelar
     </button>
 
   </form>
 
+  <!-- @if (mensaje()): Si hay algun aviso en la senal mensaje(), lo muestra en pantalla -->
   @if (mensaje()) {
     <p>{{ mensaje() }}</p>
   }
 
+  <!-- Subtitulo del listado inferior -->
   <h2>Platos registrados</h2>
 
+  <!-- @for (plato of platos(); track plato.id): Recorre cada plato registrado en la senal platos() -->
   @for (plato of platos(); track plato.id) {
 
+    <!-- <article class="plato">: Fila/tarjeta para cada plato existente -->
     <article class="plato">
 
+      <!-- <div>: Agrupa la informacion del plato (nombre, descripcion y precio formateado en USD) -->
       <div>
         <h3>{{ plato.nombre }}</h3>
         <p>{{ plato.descripcion }}</p>
         <strong>{{ plato.precio | currency:'USD' }}</strong>
       </div>
 
+      <!-- Boton Editar: carga los datos de este plato en el formulario superior llamando a editar(plato) -->
       <button
         type="button"
         (click)="editar(plato)"
@@ -82,6 +104,7 @@
         Editar
       </button>
 
+      <!-- Boton Retirar: llama a eliminar(plato.id) para borrar el plato del menu -->
       <button
         type="button"
         (click)="eliminar(plato.id)"
@@ -91,6 +114,7 @@
 
     </article>
 
+  <!-- @empty: Se muestra si no hay platos en la lista -->
   } @empty {
     <p>No hay platos registrados.</p>
   }

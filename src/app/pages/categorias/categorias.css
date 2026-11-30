@@ -1,61 +1,100 @@
+/* QUE REPRESENTA ESTE ARCHIVO: Es la hoja de estilos CSS exclusiva de la pagina Categorias (categorias.html). */
+/* Para que sirve: Define la apariencia visual (colores, fuentes, tarjetas, sombras y botones) de esta vista. */
 
+/* Estilo para el titulo principal <h1> */
 h1 {
+    /* Centra el texto */
     text-align: center;
+    /* Color cafe oscuro */
     color: #5c3020;
+    /* Tipografia */
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    /* Margen superior */
     margin-top: 30px;
+    /* Margen inferior */
     margin-bottom: 35px;
 }
 
-/* Tarjeta de cada producto */
+/* Tarjeta de cada producto (regla para class="producto") */
 .producto {
+    /* Ancho fijo */
     width: 280px;
+    /* Centrado horizontal con separacion vertical de 20px */
     margin: 20px auto;
+    /* Espacio interno */
     padding: 20px;
+    /* Color de fondo crema */
     background-color: antiquewhite;
+    /* Esquinas redondeadas */
     border-radius: 20px;
+    /* Borde de 2px */
     border: 2px solid #d6b58c;
+    /* Texto centrado */
     text-align: center;
+    /* Sombra paralela */
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    /* Suaviza la animacion al mover la tarjeta */
     transition: transform 0.3s ease;
 }
 
-/* Efecto cuando pasamos el mouse */
+/* Efecto cuando pasamos el mouse por encima de .producto */
 .producto:hover {
+    /* Eleva la tarjeta 5px */
     transform: translateY(-5px);
 }
 
-/* Nombre del platillo */
+/* Nombre del platillo (<h3> dentro de .producto) */
 .producto h3 {
+    /* Color cafe */
     color: #4b2518;
+    /* Centrado */
     text-align: center;
+    /* Fuente */
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    /* Margen inferior */
     margin-bottom: 12px;
 }
 
-/* Precio del producto */
+/* Precio del producto (<p> dentro de .producto) */
 .producto p {
+    /* Color verde */
     color: #287a38;
+    /* Centrado */
     text-align: center;
+    /* Tamano de fuente */
     font-size: 20px;
+    /* Negrita */
     font-weight: bold;
+    /* Sin margen exterior */
     margin: 0;
 }
 
 /* Botón para regresar al inicio */
 button {
+    /* Se comporta como bloque para centrarse */
     display: block;
+    /* Centrado horizontal */
     margin: 30px auto;
+    /* Relleno interno */
     padding: 12px 25px;
+    /* Fondo cafe */
     background-color: #8b4513;
+    /* Texto blanco */
     color: white;
+    /* Sin borde */
     border: none;
+    /* Esquinas redondeadas */
     border-radius: 10px;
+    /* Tamano de texto */
     font-size: 16px;
+    /* Cursor de mano */
     cursor: pointer;
+    /* Transicion de color */
     transition: background-color 0.3s ease;
 }
 
+/* Color del boton al pasar el puntero */
 button:hover {
+    /* Fondo mas oscuro */
     background-color: #5c3020;
 }

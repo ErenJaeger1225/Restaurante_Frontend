@@ -1,12 +1,25 @@
+<!-- QUE REPRESENTA ESTE ARCHIVO: Es la pagina web (plantilla HTML) del componente Login (/login). -->
+<!-- Para que sirve: Dibuja el formulario donde el personal del restaurante escribe su correo y contraseña para entrar al sistema. -->
 
+<!-- <section class="login">: Contenedor principal de la pantalla de inicio de sesion -->
 <section class="login">
 
+  <!-- <h1>: Titulo visible encima del formulario -->
   <h1>Iniciar sesión</h1>
 
+  <!-- <form (ngSubmit)="ingresar()">: Formulario HTML; (ngSubmit) intercepta el envio (al dar Enter o clic en Ingresar) sin recargar la pagina y llama a ingresar() en login.ts -->
   <form (ngSubmit)="ingresar()">
 
+    <!-- <label for="correo">: Etiqueta descriptiva; for="correo" la vincula con el input que tiene id="correo" -->
     <label for="correo">Correo electrónico</label>
 
+    <!-- Campo de entrada para el correo:
+         id="correo": identificador unico para enlazar con el label.
+         type="email": valida formato de correo y muestra teclado de email en celulares.
+         name="correo": nombre requerido por FormsModule dentro de un <form>.
+         [(ngModel)]="correo": enlace bidireccional ("banana in a box") entre lo que escribe el usuario y la variable correo de login.ts.
+         required: indica que el campo es obligatorio.
+         placeholder: texto guia gris dentro de la caja vacia. -->
     <input
       id="correo"
       type="email"
@@ -16,8 +29,16 @@
       placeholder="Ingrese su correo"
     />
 
+    <!-- <label for="contraseña">: Etiqueta vinculada al campo de contraseña -->
     <label for="contraseña">Contraseña</label>
 
+    <!-- Campo de entrada para la contraseña:
+         id="contraseña": identificador vinculado al label.
+         type="password": oculta los caracteres escritos con puntos/asteriscos por seguridad.
+         name="contraseña": nombre del control dentro del formulario.
+         [(ngModel)]="contraseña": enlace bidireccional con la propiedad contraseña de login.ts.
+         required: campo obligatorio.
+         placeholder: texto de ayuda cuando esta vacio. -->
     <input
       id="contraseña"
       type="password"
@@ -27,11 +48,17 @@
       placeholder="Ingrese su contraseña"
     />
 
+    <!-- @if (mensaje()): Solo dibuja el parrafo de error si la senal mensaje() tiene texto -->
     @if (mensaje()) {
+      <!-- Muestra el mensaje de validacion o error devuelto por login.ts -->
       <p class="mensaje">{{ mensaje() }}</p>
     }
 
+    <!-- Boton de envio del formulario:
+         type="submit": dispara el evento (ngSubmit) del <form>.
+         [disabled]="cargando()": bloquea el boton mientras cargando() sea true para evitar doble clic. -->
     <button type="submit" [disabled]="cargando()">
+      <!-- Muestra "Ingresando..." mientras espera al servidor, o "Ingresar" en estado normal -->
       @if (cargando()) {
         Ingresando...
       } @else {

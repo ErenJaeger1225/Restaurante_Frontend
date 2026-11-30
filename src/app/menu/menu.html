@@ -1,30 +1,46 @@
+<!-- QUE REPRESENTA ESTE ARCHIVO: Es la pagina web (plantilla HTML) del componente Menu (/menu). -->
+<!-- Para que sirve: Es la vista donde el cliente ve los platos disponibles, agrega o quita cantidades en su carrito y envia su pedido a cocina. -->
 
+<!-- <section class="menu-cliente">: Contenedor principal de toda la pagina del menu del cliente -->
 <section class="menu-cliente">
 
+  <!-- <header>: Encabezado superior con el titulo y el numero de mesa detectado desde el QR -->
   <header>
+    <!-- <h1>: Titulo principal de la pagina -->
     <h1>Menú del restaurante</h1>
 
+    <!-- @if (mesaId(); as mesa): Evalua la senal mesaId(); si tiene numero, lo guarda en la variable local "mesa" y lo muestra. -->
     @if (mesaId(); as mesa) {
+      <!-- Muestra el numero de mesa actual -->
       <p class="mesa">Mesa {{ mesa }}</p>
+    <!-- @else: Si mesaId() es null (el cliente entro sin ?mesa=X en el enlace) -->
     } @else {
+      <!-- Advierte al cliente que debe ingresar escaneando el codigo QR -->
       <p class="mensaje">
         No se identificó la mesa. Ingrese desde el QR.
       </p>
     }
   </header>
 
+  <!-- <section class="platos">: Seccion donde se muestran todos los platos disponibles -->
   <section class="platos">
 
+    <!-- @for (plato of platos(); track plato.id): Recorre cada plato del arreglo platos() usando plato.id para rastrear cambios -->
     @for (plato of platos(); track plato.id) {
 
+      <!-- <article class="plato">: Tarjeta individual de cada plato -->
       <article class="plato">
 
+        <!-- Nombre del plato -->
         <h2>{{ plato.nombre }}</h2>
 
+        <!-- Descripcion del plato -->
         <p>{{ plato.descripcion }}</p>
 
+        <!-- <strong>{{ plato.precio | currency:'USD' }}</strong>: Muestra el precio en negrita formateado en dolares (USD) -->
         <strong>{{ plato.precio | currency:'USD' }}</strong>
 
+        <!-- Boton Agregar: type="button" evita recargar pagina; (click)="agregar(plato)" ejecuta la funcion agregar() de menu.ts al hacer clic -->
         <button
           type="button"
           (click)="agregar(plato)"
@@ -32,9 +48,12 @@
           Agregar
         </button>
 
+        <!-- @if (cantidad(plato.id) > 0): Solo muestra la cantidad en carrito y el boton "Quitar uno" si el cliente ya agrego al menos 1 unidad -->
         @if (cantidad(plato.id) > 0) {
+          <!-- Muestra cuantas unidades de este plato hay en el carrito -->
           <p>En carrito: {{ cantidad(plato.id) }}</p>
 
+          <!-- Boton Quitar uno: al hacer clic llama a quitar(plato.id) en menu.ts -->
           <button
             type="button"
             (click)="quitar(plato.id)"
@@ -45,32 +64,44 @@
 
       </article>
 
+    <!-- @empty: Se muestra si la lista platos() esta vacia mientras carga del servidor -->
     } @empty {
       <p>Cargando menú...</p>
     }
 
   </section>
 
+  <!-- <section class="carrito">: Seccion de resumen del pedido actual del cliente -->
   <section class="carrito">
 
+    <!-- Subtitulo de la seccion del carrito -->
     <h2>Mi pedido</h2>
 
+    <!-- @for (item of carrito(); track item.plato.id): Lista cada plato agregado en el carrito -->
     @for (item of carrito(); track item.plato.id) {
+      <!-- Imprime: Nombre × cantidad — subtotal en dolares -->
       <p>
         {{ item.plato.nombre }} × {{ item.cantidad }}
         — {{ item.plato.precio * item.cantidad | currency:'USD' }}
       </p>
+    <!-- @empty: Si no hay ningun plato en el carrito -->
     } @empty {
       <p>Tu carrito está vacío.</p>
     }
 
+    <!-- Total calculado llamando a la funcion total() y formateado como moneda USD -->
     <h3>Total: {{ total() | currency:'USD' }}</h3>
 
+    <!-- Boton para enviar el pedido:
+         type="button": boton normal sin envio de formulario HTML clasico.
+         (click)="enviarPedido()": llama a enviarPedido() en menu.ts.
+         [disabled]="...": vinculacion de propiedad; deshabilita el boton si esta cargando, o si no hay mesaId, o si el carrito esta vacio. -->
     <button
       type="button"
       (click)="enviarPedido()"
       [disabled]="cargando() || !mesaId() || carrito().length === 0"
     >
+      <!-- Cambia el texto del boton segun si esta enviando al servidor o listo para enviar -->
       @if (cargando()) {
         Enviando...
       } @else {
@@ -80,6 +111,7 @@
 
   </section>
 
+  <!-- @if (mensaje()): Si la senal mensaje() no esta vacia, muestra el aviso de exito o error al final -->
   @if (mensaje()) {
     <p class="mensaje">{{ mensaje() }}</p>
   }

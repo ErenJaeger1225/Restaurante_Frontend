@@ -1,40 +1,71 @@
+/* QUE REPRESENTA ESTE ARCHIVO: Es la hoja de estilos CSS exclusiva del componente PlatosAdmin (platos-admin.html). */
+/* Para que sirve: Da formato al contenedor administrativo, al formulario en cuadricula, a las cajas de texto y a las filas de platos. */
 
+/* Contenedor principal .admin-platos */
 .admin-platos {
+  /* Ancho maximo de la seccion */
   max-width: 1000px;
+  /* Centrado horizontal con 30px arriba y abajo */
   margin: 30px auto;
+  /* Relleno interno */
   padding: 20px;
 }
 
+/* Estilo del formulario (<form>) */
 form {
+  /* CSS Grid para acomodar etiquetas, inputs y botones uno debajo del otro */
   display: grid;
+  /* Separacion vertical de 10px entre cada elemento */
   gap: 10px;
+  /* Ancho maximo del formulario */
   max-width: 500px;
+  /* Relleno interno */
   padding: 20px;
+  /* Borde gris claro */
   border: 1px solid #ddd;
+  /* Esquinas redondeadas */
   border-radius: 12px;
+  /* Separacion inferior respecto a la lista de platos */
   margin-bottom: 30px;
 }
 
+/* Estilo compartido para cajas de entrada (<input> y <textarea>) */
 input,
 textarea {
+  /* Relleno interno de 10px */
   padding: 10px;
+  /* Borde gris */
   border: 1px solid #ccc;
+  /* Esquinas levemente redondeadas */
   border-radius: 7px;
 }
 
+/* Cada fila de plato registrado (.plato) */
 .plato {
+  /* Flexbox para poner texto a la izquierda y botones a la derecha */
   display: flex;
+  /* Separa los elementos a los extremos */
   justify-content: space-between;
+  /* Alinea verticalmente al centro */
   align-items: center;
+  /* Espacio entre texto y botones */
   gap: 15px;
+  /* Espacio interno */
   padding: 15px;
+  /* Linea divisoria inferior entre cada plato */
   border-bottom: 1px solid #ddd;
+  /* Permite saltar de linea si no cabe en pantallas pequenas */
   flex-wrap: wrap;
 }
 
+/* Estilo general de los botones */
 button {
+  /* Relleno interno */
   padding: 9px 14px;
+  /* Sin borde por defecto */
   border: none;
+  /* Esquinas redondeadas */
   border-radius: 7px;
+  /* Cursor de mano */
   cursor: pointer;
 }

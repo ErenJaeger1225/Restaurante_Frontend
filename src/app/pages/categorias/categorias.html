@@ -1,18 +1,28 @@
+<!-- QUE REPRESENTA ESTE ARCHIVO: Es la pagina web (plantilla HTML) del componente Categorias (/categorias). -->
+<!-- Para que sirve: Muestra en pantalla cada una de las categorias de platos recibidas desde el controlador categorias.ts. -->
+
+<!-- <h1>: Titulo principal de la pagina de categorias -->
 <h1>Categorias de nuestros platos</h1>
 
+<!-- <section class="tabla">: Contenedor principal donde se listan las categorias -->
 <section class="tabla">
 
+  <!-- @for (c of categorias(); track c.id): Recorre la senal categorias() elemento por elemento usando "c" como variable actual y "c.id" como identificador unico. -->
   @for (c of categorias(); track c.id) {
 
+    <!-- <article class="categorias">: Tarjeta individual para cada categoria -->
     <article class="categorias">
 
+      <!-- <h2>{{ c.nombre }}</h2>: Muestra el nombre de la categoria actual usando interpolacion {{ }} -->
       <h2>{{ c.nombre }}</h2>
 
 
     </article>
 
+  <!-- @empty: Se ejecuta cuando categorias() todavia no tiene elementos -->
   } @empty {
 
+    <!-- Mensaje mostrado mientras el backend responde -->
     <p>Cargando las categorias…</p>
 
   }

@@ -1,14 +1,33 @@
 <!doctype html>
+<!-- QUE REPRESENTA ESTE ARCHIVO: Es la pagina web HTML principal y unica (SPA) que carga el navegador al abrir el proyecto. Todo el sistema Angular se dibuja aqui adentro. -->
+<!-- <!doctype html>: Le indica al navegador que este documento usa HTML5 moderno (si va arriba del todo, activa el modo estandar). -->
+
+<!-- <html>: Etiqueta raiz que envuelve toda la pagina web; lang="en" indica el idioma base del documento (ingles por defecto). -->
 <html lang="en">
+
+<!-- <head>: Cabecera invisible de la pagina; aqui van configuraciones, titulo de la pestana e iconos, no lo que se ve en pantalla. -->
 <head>
+  <!-- <meta charset="utf-8">: Define la codificacion UTF-8 para que se muestren bien tildes, la ñ y caracteres especiales. -->
   <meta charset="utf-8">
+
+  <!-- <title>: Define el texto que aparece en la pestana del navegador web. -->
   <title>RestauranteFrontend</title>
+
+  <!-- <base href="/">: Le dice a Angular cual es la ruta raiz ("/") desde donde funcionan las URLs y enlaces internos. -->
   <base href="/">
+
+  <!-- <meta name="viewport"...>: Ajusta el ancho de la pagina al tamano de la pantalla (celular, tablet o PC) con zoom inicial 1. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- <link rel="icon"...>: Conecta el archivo favicon.ico (el icono pequeno que sale en la pestana del navegador). -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
+
+<!-- <body>: Cuerpo visible de la pagina web; todo lo que el usuario ve en pantalla vive aqui dentro. -->
 <body>
+  <!-- <app-root>: Etiqueta personalizada creada por Angular (selector de app.ts). Aqui se monta toda la aplicacion. -->
   <app-root>
+    <!-- <router-outlet>: Espacio reservado donde Angular intercambia las paginas segun la ruta (menu, login, panel, etc.). -->
     <router-outlet></router-outlet>
   </app-root>
 </body>

@@ -1,15 +1,27 @@
+<!-- QUE REPRESENTA ESTE ARCHIVO: Es la pagina web (plantilla HTML) del componente Reporte (/reporte). -->
+<!-- Para que sirve: Dibuja el selector de fecha, las tarjetas de resumen financiero, la tabla de Top 5 platos y las barras de pedidos por estado. -->
 
+<!-- <section class="reporte">: Contenedor principal de la pantalla de reportes -->
 <section class="reporte">
 
+  <!-- <header class="encabezado">: Cabecera superior con titulo y filtro de fecha -->
   <header class="encabezado">
+    <!-- Bloque izquierdo con titulo y subtitulo -->
     <div>
       <h1>Reporte del día</h1>
       <p>Resumen de ventas y pedidos del restaurante</p>
     </div>
 
+    <!-- Bloque derecho con el calendario para cambiar el dia consultado -->
     <div class="filtro">
+      <!-- Etiqueta vinculada al input de fecha -->
       <label for="fecha">Fecha del reporte</label>
 
+      <!-- Selector de fecha:
+           id="fecha": vinculado al label.
+           type="date": muestra el calendario nativo del navegador.
+           [(ngModel)]="fecha": sincroniza la fecha seleccionada con la variable fecha de reporte.ts.
+           (change)="cargar()": evento que dispara cargar() automaticamente cada vez que el usuario cambia la fecha. -->
       <input
         id="fecha"
         type="date"
@@ -19,28 +31,35 @@
     </div>
   </header>
 
+  <!-- @if (cargando()): Muestra aviso temporal mientras el servidor calcula y responde -->
   @if (cargando()) {
     <p>Cargando reporte...</p>
   }
 
+  <!-- @if (mensaje()): Si hubo error al traer el reporte, muestra el mensaje -->
   @if (mensaje()) {
     <p class="mensaje">{{ mensaje() }}</p>
   }
 
+  <!-- @if (reporte(); as r): Si la senal reporte() tiene datos, los guarda en el alias corto "r" y renderiza todo el tablero -->
   @if (reporte(); as r) {
 
+    <!-- <section class="tarjetas">: Fila de 3 tarjetas con los indicadores principales del dia -->
     <section class="tarjetas">
 
+      <!-- Tarjeta 1: Total de dinero vendido formateado como moneda USD -->
       <article class="tarjeta">
         <h2>Total vendido</h2>
         <p>{{ r.totalVendido | currency:'USD' }}</p>
       </article>
 
+      <!-- Tarjeta 2: Cantidad total de pedidos -->
       <article class="tarjeta">
         <h2>Pedidos</h2>
         <p>{{ r.totalPedidos }}</p>
       </article>
 
+      <!-- Tarjeta 3: Promedio gastado por pedido formateado en USD -->
       <article class="tarjeta">
         <h2>Ticket promedio</h2>
         <p>{{ r.ticketPromedio | currency:'USD' }}</p>
@@ -48,13 +67,18 @@
 
     </section>
 
+    <!-- <section class="seccion">: Seccion del ranking de platos mas vendidos -->
     <section class="seccion">
       <h2>Top 5 platos más vendidos</h2>
 
+      <!-- @if (r.topPlatos.length > 0): Solo dibuja la tabla si hubo al menos un plato vendido -->
       @if (r.topPlatos.length > 0) {
 
+        <!-- <table>: Tabla HTML estandar -->
         <table>
+          <!-- <thead>: Cabecera de la tabla con los nombres de las columnas -->
           <thead>
+            <!-- <tr>: Fila de encabezados; <th>: cada celda de titulo de columna -->
             <tr>
               <th>Plato</th>
               <th>Cantidad</th>
@@ -62,9 +86,12 @@
             </tr>
           </thead>
 
+          <!-- <tbody>: Cuerpo de la tabla con las filas de datos -->
           <tbody>
+            <!-- @for (plato of r.topPlatos; track plato.plato): Crea una fila <tr> por cada plato en el top -->
             @for (plato of r.topPlatos; track plato.plato) {
               <tr>
+                <!-- <td>: Celdas normales de datos (nombre, cantidad y dinero total) -->
                 <td>{{ plato.plato }}</td>
                 <td>{{ plato.cantidad }}</td>
                 <td>{{ plato.total | currency:'USD' }}</td>
@@ -73,23 +100,30 @@
           </tbody>
         </table>
 
+      <!-- @else: Si no se vendio ningun plato en esa fecha -->
       } @else {
         <p>No hay platos vendidos en esta fecha.</p>
       }
     </section>
 
+    <!-- <section class="seccion">: Seccion de barras visuales por estado de pedido -->
     <section class="seccion">
       <h2>Pedidos por estado</h2>
 
+      <!-- @for (estado of r.porEstado; track estado.estado): Recorre cada estado y su conteo -->
       @for (estado of r.porEstado; track estado.estado) {
 
+        <!-- <article class="estado">: Bloque individual para un estado -->
         <article class="estado">
 
+          <!-- Muestra nombre del estado y cantidad numerica -->
           <div class="estado-info">
             <span>{{ estado.estado }}</span>
             <strong>{{ estado.cantidad }}</strong>
           </div>
 
+          <!-- Barra de progreso: .barra es el fondo completo y .barra-valor se estira dinamicamente segun porcentaje(estado.cantidad) -->
+          <!-- [style.width.%]="...": vinculacion de estilo CSS que asigna el ancho en porcentaje (%) calculado por porcentaje() en reporte.ts -->
           <div class="barra">
             <div
               class="barra-valor"
@@ -99,6 +133,7 @@
 
         </article>
 
+      <!-- @empty: Si no hubo pedidos registrados en la fecha elegida -->
       } @empty {
         <p>No hay pedidos registrados.</p>
       }

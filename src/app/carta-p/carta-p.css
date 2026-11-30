@@ -1,61 +1,100 @@
+/* QUE REPRESENTA ESTE ARCHIVO: Es la hoja de estilos CSS exclusiva de la pagina CartaP (carta-p.html). */
+/* Para que sirve: Define colores, fuentes, bordes, sombras y animaciones de los titulos, tarjetas y botones de esta vista. */
 
+/* Estilo para la etiqueta <h1> (titulo principal) */
 h1 {
+    /* Centra el texto horizontalmente */
     text-align: center;
+    /* Color cafe oscuro en formato hexadecimal */
     color: #5c3020;
+    /* Lista de fuentes tipograficas; usa la primera disponible en la computadora del usuario */
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    /* Espacio exterior arriba del titulo */
     margin-top: 30px;
+    /* Espacio exterior abajo del titulo */
     margin-bottom: 35px;
 }
 
-/* Tarjeta de cada producto */
+/* Tarjeta de cada producto (regla para elementos con class="producto") */
 .producto {
+    /* Ancho fijo de 280 pixeles */
     width: 280px;
+    /* Margen de 20px arriba/abajo y "auto" a los lados para centrar la tarjeta */
     margin: 20px auto;
+    /* Relleno interno de 20px entre el borde y el texto */
     padding: 20px;
+    /* Fondo color crema suave */
     background-color: antiquewhite;
+    /* Esquinas redondeadas */
     border-radius: 20px;
+    /* Borde solido de 2px color beige oscuro */
     border: 2px solid #d6b58c;
+    /* Centra el texto interno */
     text-align: center;
+    /* Sombra suave debajo de la tarjeta (rgba usa negro con 15% de opacidad) */
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    /* Anima suavemente la propiedad transform durante 0.3 segundos */
     transition: transform 0.3s ease;
 }
 
-/* Efecto cuando pasamos el mouse */
+/* Efecto cuando pasamos el mouse (:hover es una pseudoclase que se activa al posar el puntero encima) */
 .producto:hover {
+    /* Sube visualmente la tarjeta 5 pixeles hacia arriba */
     transform: translateY(-5px);
 }
 
-/* Nombre del platillo */
+/* Nombre del platillo (etiquetas <h3> dentro de .producto) */
 .producto h3 {
+    /* Color cafe muy oscuro */
     color: #4b2518;
+    /* Texto centrado */
     text-align: center;
+    /* Tipo de letra */
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    /* Separacion inferior */
     margin-bottom: 12px;
 }
 
-/* Precio del producto */
+/* Precio del producto (etiquetas <p> dentro de .producto) */
 .producto p {
+    /* Color verde para resaltar el precio */
     color: #287a38;
+    /* Texto centrado */
     text-align: center;
+    /* Tamano de letra grande */
     font-size: 20px;
+    /* Letra en negrita */
     font-weight: bold;
+    /* Quita el margen por defecto de los parrafos */
     margin: 0;
 }
 
-/* Botón para regresar al inicio */
+/* Botón para regresar al inicio (todas las etiquetas <button> de este componente) */
 button {
+    /* display: block permite centrar el boton con margin auto */
     display: block;
+    /* 30px arriba/abajo y centrado horizontal automatico */
     margin: 30px auto;
+    /* Espacio interno del boton */
     padding: 12px 25px;
+    /* Color de fondo cafe */
     background-color: #8b4513;
+    /* Letra blanca */
     color: white;
+    /* Sin borde predeterminado del navegador */
     border: none;
+    /* Bordes redondeados */
     border-radius: 10px;
+    /* Tamano de texto */
     font-size: 16px;
+    /* Cambia el cursor a una manito al pasar por encima */
     cursor: pointer;
+    /* Transicion suave al cambiar el color de fondo */
     transition: background-color 0.3s ease;
 }
 
+/* Cambio de color cuando el mouse pasa sobre el boton */
 button:hover {
+    /* Oscurece el cafe al pasar el puntero */
     background-color: #5c3020;
 }
