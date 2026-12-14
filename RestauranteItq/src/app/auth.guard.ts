@@ -16,6 +16,6 @@ export const authGuard: CanActivateFn = () => {
 
   auth.salir();                         // limpia un token vencido
 
-  return router.createUrlTree(['/login']); // al login
+  return router.createUrlTree(['/']); // al login
 
 };

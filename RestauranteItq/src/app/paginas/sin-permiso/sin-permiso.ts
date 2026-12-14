@@ -16,10 +16,12 @@ import { Auth } from '../../services/auth';
     </section>
   `,
   styles: `
-    .sin-permiso { max-width: 520px; margin: 80px auto;
-                   text-align: center; font-family: 'Segoe UI', Arial; }
-    h1 { color: #c0392b; }
-    a { color: #3498db; font-weight: 600; }
+    .sin-permiso { max-width: 520px; margin: 80px auto; padding: 32px;
+                   border: 1px solid var(--line); border-top: 6px solid var(--brand-red);
+                   border-radius: 8px; background: var(--surface); box-shadow: var(--shadow);
+                   text-align: center; }
+    h1 { color: var(--brand-red); }
+    a { color: var(--brand-red); font-weight: 700; }
   `,
 })
 export class SinPermiso {

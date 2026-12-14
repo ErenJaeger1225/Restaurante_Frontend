@@ -37,31 +37,9 @@
     {{ guardando() ? 'Guardando…' : 'Guardar' }}
 
   </button>
+  <button type="button" routerLink="/admin/platos">Cancelar</button>
 
 </form>
 
-<table class=""menu>
-  <thead>
-    <tr>
-      <th>Nombre</th>
-      <th>Precio</th>
-      <th>Categoria</th>
-    </tr>
-  </thead>
-  
-  <tbody>
-    @for (p of menu(); track p.id) {
-    <tr>
-      <td>{{ p.nombre }}</td>
-      <td>{{ p.precio | currency }}</td>
-      <td>{{ p.categoria }}</td>
-    </tr>
-    } @empty {
-    <p>Cargando Los platos...</p>
-    }
-  </tbody>
-</table>
 
-<button>Eliminar</button>
-<button>Actualizar</button>
 

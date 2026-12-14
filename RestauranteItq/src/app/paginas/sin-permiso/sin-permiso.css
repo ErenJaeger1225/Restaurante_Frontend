@@ -1,0 +1,34 @@
+:host {
+  display: grid;
+  min-height: calc(100vh - 12px);
+  place-items: center;
+  padding: 24px;
+}
+
+p {
+  position: relative;
+  width: min(100%, 560px);
+  margin: 0;
+  overflow: hidden;
+  padding: 44px 32px 36px;
+  border: 2px solid var(--kfc-red);
+  border-radius: 18px;
+  background: var(--kfc-surface);
+  box-shadow: var(--kfc-shadow-red);
+  color: var(--kfc-red-dark);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+p::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12px;
+  background: var(--kfc-stripes);
+  content: '';
+}

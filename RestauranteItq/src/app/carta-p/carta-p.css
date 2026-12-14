@@ -1,94 +1,139 @@
-
-/* Contenedor principal */
 :host {
   display: block;
-  min-height: 100vh;
-  padding: 40px 20px;
-  background: #f4f6f9;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  box-sizing: border-box;
+  width: min(1160px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px) 0 72px;
 }
 
-/* Título */
 h1 {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto 38px;
+  padding: 30px clamp(24px, 5vw, 56px) 34px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--kfc-red);
+  box-shadow: var(--kfc-shadow-red);
+  color: #ffffff;
+  font-size: clamp(2.2rem, 5.8vw, 3.9rem);
   text-align: center;
-  color: #2c3e50;
-  font-size: 32px;
-  margin-bottom: 35px;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+}
+
+h1::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 10px;
+  background: var(--kfc-stripes);
+  content: '';
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+  gap: 22px;
+}
+
+.plato {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 26px 24px 24px;
+  border: 1px solid var(--kfc-line);
+  border-radius: 16px;
+  background: var(--kfc-surface);
+  box-shadow: 0 8px 24px rgba(32, 33, 36, 0.06);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+/* KFC red & white bucket stripes along the top of each dish card */
+.plato::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 7px;
+  background: var(--kfc-stripes);
+  content: '';
+}
+
+.plato:hover {
+  border-color: var(--kfc-red);
+  box-shadow: var(--kfc-shadow);
+  transform: translateY(-5px);
+}
+
+.plato h2 {
+  margin: 6px 0 10px;
+  color: var(--kfc-ink);
+  font-size: 1.65rem;
+}
+
+.plato p {
+  margin: 6px 0;
+  color: var(--kfc-muted);
+  font-size: 0.96rem;
+}
+
+.plato p:last-of-type {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--kfc-bg);
+  color: var(--kfc-black);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.plato b {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--kfc-red);
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.menu > p {
+  grid-column: 1 / -1;
+  padding: 28px;
+  border: 2px dashed var(--kfc-line);
+  border-radius: 16px;
+  background: var(--kfc-surface);
+  color: var(--kfc-muted);
   font-weight: 700;
-}
-
-/* Tarjetas de productos */
-.card {
-  max-width: 500px;
-  margin: 15px auto;
-  padding: 22px 25px;
-  background: #ffffff;
-  border-radius: 12px;
-  border-left: 5px solid #3498db;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Efecto hover */
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-}
-
-/* Nombre del platillo */
-.card h2 {
-  margin: 0 0 12px;
-  color: #34495e;
-  font-size: 21px;
-}
-
-/* Precio */
-.card p {
-  margin: 0;
-  color: #27ae60;
-  font-size: 17px;
-  font-weight: 600;
-}
-
-/* Mensaje sin productos */
-p:not(.card p) {
   text-align: center;
-  color: #7f8c8d;
-  font-size: 16px;
 }
 
-/* Botón Inicio */
-button {
-  display: block;
-  margin: 35px auto 0;
-  padding: 12px 28px;
-  background: #3498db;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+:host > button {
+  display: flex;
+  margin: 38px auto 0;
+  padding: 14px 34px;
+  background: var(--kfc-black);
+  font-size: 0.95rem;
 }
 
-button:hover {
-  background: #217dbb;
-  transform: scale(1.04);
+:host > button:hover:not(:disabled) {
+  background: var(--kfc-red);
+  box-shadow: var(--kfc-shadow-red);
 }
 
-/* Adaptación a móviles */
-@media (max-width: 600px) {
+@media (max-width: 520px) {
   :host {
-    padding: 25px 15px;
-  }
-
-  h1 {
-    font-size: 26px;
-  }
-
-  .card {
-    padding: 18px;
+    width: min(100% - 28px, 1160px);
   }
 }

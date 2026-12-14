@@ -1,12 +1,13 @@
 import { inject, Injectable } from '@angular/core';
 import { Plato } from '../models/plato';
 import { HttpClient } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Injectable({ providedIn: 'root' })
 
 export class MenuApi {
   private http = inject(HttpClient);
-  private url = 'http://localhost:5205/platos';
+  private url = 'http://katerinefransiscacontreras.flyasp.net/platos';
   platos() {
     return this.http.get<Plato[]>(this.url);
   }
@@ -30,13 +31,15 @@ export class MenuApi {
     return this.http.delete<void>(`${this.url}/${id}`);
   }
   
-  mensajesDeError(e: any): string {
-    if (e.status === 400) {
-      return e.error?.mensaje || 'Error de validación';
+  // Un mensaje claro para cada código que puede responder la API
+  mensajesDeError(e: HttpErrorResponse): string {
+    switch (e.status) {
+      case 0:   return 'No hay conexión con la API. ¿Está corriendo?';
+      case 400: return e.error?.mensaje || 'Datos no válidos.';
+      case 401: return 'Tu sesión venció. Inicia sesión otra vez.';
+      case 403: return 'Tu rol no puede hacer esta acción.';
+      case 404: return 'El plato no existe.';
+      default:  return `Error inesperado (${e.status}).`;
     }
-    if (e.status === 404) {
-      return 'No encontrado';
-    }
-    return 'Error desconocido';
   }
 }

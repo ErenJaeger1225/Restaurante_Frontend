@@ -1,1 +1,258 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --kfc-red: #e4002b;
+  --kfc-red-dark: #b80022;
+  --kfc-red-soft: #fff0f3;
+  --kfc-black: #202124;
+  --kfc-ink: #111111;
+  --kfc-muted: #5c5856;
+  --kfc-bg: #f8f7f5;
+  --kfc-surface: #ffffff;
+  --kfc-line: #e4dfd9;
+  --kfc-stripes: repeating-linear-gradient(
+    90deg,
+    #e4002b 0 24px,
+    #ffffff 24px 48px
+  );
+  --kfc-shadow: 0 14px 34px rgba(32, 33, 36, 0.1);
+  --kfc-shadow-red: 0 10px 24px rgba(228, 0, 43, 0.24);
+
+  /* Aliases for component stylesheets */
+  --brand-red: var(--kfc-red);
+  --brand-red-dark: var(--kfc-red-dark);
+  --ink: var(--kfc-black);
+  --muted: var(--kfc-muted);
+  --paper: var(--kfc-bg);
+  --surface: var(--kfc-surface);
+  --line: var(--kfc-line);
+  --soft-red: var(--kfc-red-soft);
+  --shadow: var(--kfc-shadow);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--kfc-bg);
+}
+
+body {
+  position: relative;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 12px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(228, 0, 43, 0.06), transparent 48%),
+    var(--kfc-bg);
+  color: var(--kfc-black);
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Iconic KFC red & white bucket stripes along the top */
+body::before {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1000;
+  height: 12px;
+  background: var(--kfc-stripes);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  content: '';
+}
+
+h1,
+h2,
+h3 {
+  color: var(--kfc-ink);
+  font-family: Impact, 'Arial Narrow', 'Franklin Gothic Heavy', Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+a {
+  color: var(--kfc-red);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+a:hover {
+  color: var(--kfc-red-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--kfc-red);
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+button:hover:not(:disabled),
+.btn:hover {
+  background: var(--kfc-red-dark);
+  box-shadow: var(--kfc-shadow-red);
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+button:active:not(:disabled),
+.btn:active {
+  transform: translateY(0);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(228, 0, 43, 0.35);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+input,
+textarea {
+  border: 2px solid var(--kfc-line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--kfc-ink);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--kfc-red);
+  box-shadow: 0 0 0 4px rgba(228, 0, 43, 0.12);
+  outline: none;
+}
+
+::selection {
+  background: var(--kfc-red);
+  color: #ffffff;
+}
+
+/* Home component (<app-inicio>) styled in KFC brand style */
+app-inicio {
+  display: block;
+  width: min(760px, calc(100% - 32px));
+  margin: clamp(36px, 8vw, 84px) auto;
+  overflow: hidden;
+  border: 1px solid var(--kfc-line);
+  border-radius: 18px;
+  background: var(--kfc-surface);
+  box-shadow: var(--kfc-shadow);
+  text-align: center;
+}
+
+app-inicio::before {
+  display: block;
+  height: 16px;
+  background: var(--kfc-stripes);
+  content: '';
+}
+
+app-inicio h1 {
+  margin: 0;
+  padding: clamp(28px, 5vw, 44px) 24px 18px;
+  background: var(--kfc-red);
+  color: #ffffff;
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  letter-spacing: 0.05em;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+}
+
+app-inicio > p {
+  margin: 26px clamp(18px, 5vw, 40px) 8px;
+  padding: 14px 20px;
+  border: 1px dashed var(--kfc-line);
+  border-radius: 12px;
+  background: var(--kfc-bg);
+  color: var(--kfc-black);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+app-inicio > p b {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--kfc-red);
+  color: #ffffff;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+app-inicio nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  padding: 26px clamp(20px, 5vw, 40px) 38px;
+}
+
+app-inicio nav button {
+  min-width: 170px;
+  padding: 14px 24px;
+  font-size: 0.92rem;
+}
+
+app-inicio nav button:last-child {
+  background: var(--kfc-black);
+}
+
+app-inicio nav button:last-child:hover:not(:disabled) {
+  background: #000000;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+}
+
+@media (max-width: 540px) {
+  app-inicio nav {
+    flex-direction: column;
+  }
+
+  app-inicio nav button {
+    width: 100%;
+  }
+}

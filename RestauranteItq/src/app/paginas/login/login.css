@@ -1,0 +1,67 @@
+:host {
+  display: grid;
+  min-height: calc(100vh - 12px);
+  place-items: center;
+  padding: 28px 16px;
+}
+
+.login {
+  position: relative;
+  display: grid;
+  width: min(100%, 460px);
+  gap: 12px;
+  overflow: hidden;
+  padding: clamp(32px, 6vw, 46px) clamp(24px, 6vw, 38px) 34px;
+  border: 1px solid var(--kfc-line);
+  border-radius: 18px;
+  background: var(--kfc-surface);
+  box-shadow: var(--kfc-shadow);
+}
+
+.login::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12px;
+  background: var(--kfc-stripes);
+  content: '';
+}
+
+.login h1 {
+  margin: 4px 0 10px;
+  color: var(--kfc-ink);
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  text-align: center;
+}
+
+.login label {
+  margin-top: 6px;
+  color: var(--kfc-black);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.login input {
+  width: 100%;
+  padding: 13px 15px;
+}
+
+.login [role='alert'] {
+  margin: 4px 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--kfc-red);
+  border-radius: 8px;
+  background: var(--kfc-red-soft);
+  color: var(--kfc-red-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.login button {
+  margin-top: 14px;
+  padding: 14px 20px;
+  font-size: 0.96rem;
+}
